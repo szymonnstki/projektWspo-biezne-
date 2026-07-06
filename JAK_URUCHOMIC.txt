@@ -1,0 +1,58 @@
+====================================================================
+  LiveFleet - jak uruchomic
+====================================================================
+
+WYMAGANIA (jednorazowo):
+  - MySQL uruchomiony, baza "fleet_db" (backend sam tworzy tabele)
+  - Java 17+  oraz  Node.js zainstalowane
+
+--------------------------------------------------------------------
+URUCHOMIENIE (za kazdym razem):
+--------------------------------------------------------------------
+  1. Upewnij sie, ze MySQL dziala.
+  2. Kliknij dwukrotnie:  start.bat
+  3. Otworza sie 3 okna (BACKEND, FRONTEND, TUNEL) - zostaw je otwarte.
+     Pierwsze uruchomienie trwa dluzej (backend sie kompiluje).
+
+--------------------------------------------------------------------
+GDZIE WCHODZIC:
+--------------------------------------------------------------------
+  PANEL ADMINA (Ty, na tym komputerze):
+      http://localhost:5173
+      -> zaloguj sie kontem z rola ADMIN
+
+  PANEL KIEROWCY (kolega na telefonie):
+      W oknie "LiveFleet TUNEL" pojawi sie adres:
+          https://cos-tam.trycloudflare.com
+      Skopiuj go i wyslij koledze (SMS / Messenger).
+      Kolega otwiera link na telefonie i loguje sie kontem KIEROWCY.
+      (moze dodac strone "do ekranu glownego" - bedzie jak apka)
+
+  UWAGA: adres tunelu jest INNY przy kazdym uruchomieniu start.bat.
+         Za kazdym razem wyslij koledze nowy adres z okna TUNEL.
+
+--------------------------------------------------------------------
+WAZNE:
+--------------------------------------------------------------------
+  - Backend, frontend i tunel musza dzialac na TWOIM komputerze.
+    Telefon kolegi jest tylko "ekranem" - laczy sie z Twoim PC.
+  - Gdy zamkniesz okna / komputer -> aplikacja przestaje dzialac.
+  - GPS na telefonie dziala TYLKO przez adres https (tunel),
+    dlatego kolega musi uzyc adresu trycloudflare, nie localhost.
+
+--------------------------------------------------------------------
+WYLACZENIE:
+--------------------------------------------------------------------
+  Kliknij dwukrotnie:  stop.bat
+  (albo po prostu pozamykaj 3 okna)
+
+--------------------------------------------------------------------
+KONTA (jesli brak konta admina/kierowcy w bazie):
+--------------------------------------------------------------------
+  Wykonaj w MySQL:
+    INSERT INTO fleet_db.users (username, password, role)
+      VALUES ('admin', 'admin', 'ADMIN');
+  Kierowce najlepiej zaloz przez backend (nadaje mu pojazd):
+    POST http://localhost:8080/api/users/create
+    body JSON: {"username":"kierowca1","password":"1234","role":"DRIVER"}
+====================================================================

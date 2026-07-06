@@ -1,0 +1,22 @@
+# --- IDE ---
+.idea/
+*.iml
+.vscode/
+
+# --- Java / Maven ---
+target/
+*.class
+
+# --- Node / Vite ---
+node_modules/
+dist/
+
+# --- Logi ---
+*.log
+
+# --- Pobrane binaria (odtwarzane przez start.bat) ---
+cloudflared.exe
+
+# --- Systemowe ---
+Thumbs.db
+.DS_Store

@@ -1,0 +1,25 @@
+{
+  "name": "LiveFleet — Panel Kierowcy",
+  "short_name": "LiveFleet",
+  "description": "Śledzenie maszyn budowlanych i zadania dla kierowców",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#222222",
+  "theme_color": "#2e7d32",
+  "icons": [
+    {
+      "src": "/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
